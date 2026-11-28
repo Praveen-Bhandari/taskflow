@@ -7,10 +7,25 @@ A personal task and project manager built with the MERN stack. Users register, l
 | | Link |
 |---|---|
 | Frontend | https://taskflow-ten-olive.vercel.app |
-| Backend API | https://taskflow-myf4.onrender.com/api |
-| Health check | https://taskflow-myf4.onrender.com/api/health |
+| Backend health check | https://taskflow-myf4.onrender.com/api/health |
+| Source code | https://github.com/Praveen-Bhandari/taskflow |
 
-The backend runs on a free Render instance. After 15 minutes of inactivity it sleeps, so the first request can take 30 to 60 seconds. To try the app, register a new account on the login page.
+The API base URL is `https://taskflow-myf4.onrender.com/api`. Open the health check link to see that the backend is up.
+
+The backend runs on a free Render instance. After 15 minutes of inactivity it sleeps, so the first request can take 30 to 60 seconds.
+
+## Try It
+
+**Option 1: use the demo account** (the dashboard is already filled with sample projects and tasks)
+
+| | |
+|---|---|
+| Email | `b@test.com` |
+| Password | `TASKFLOWB00` |
+
+The demo account is shared, so other visitors can see and change its data. Please do not put personal information in it.
+
+**Option 2: create your own account.** Registration is open. Click **Register** on the login page, and you get a private, empty workspace that nobody else can see.
 
 ## Tech Stack
 
@@ -39,13 +54,14 @@ The backend runs on a free Render instance. After 15 minutes of inactivity it sl
 ```
 taskflow/
 ├── client/
+│   ├── vercel.json         rewrites so page refresh works
 │   └── src/
 │       ├── components/     Layout, ProtectedRoute
 │       ├── context/        AuthContext
-│       ├── hooks/          useDebounce
+│       ├── hooks/          useDebounce, useTheme
 │       ├── pages/          Login, Register, Dashboard, Projects, Tasks
 │       ├── services/       api (axios), dashboard, project, task services
-│       └── utils/          getErrorMessage
+│       └── utils/          getErrorMessage, theme
 ├── server/
 │   ├── config/             db connection
 │   ├── controllers/        auth, project, task, dashboard
@@ -223,3 +239,4 @@ Every index starts with `user`, because every query is scoped to the owner.
 - "Today" is calculated in UTC, so between midnight and about 5:30 AM IST the dashboard's "due today" can be one day behind.
 - The past due date rule applies when creating a task, not when editing one.
 - Duplicate project names are allowed.
+- The free Render and Atlas plans sleep or pause when idle, so the first load after a break can be slow.
